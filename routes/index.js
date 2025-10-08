@@ -1,9 +1,13 @@
-var express = require('express');
-var router = express.Router();
+const express = require('express');
+const router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
-});
+router.get('/movies', (req, res) => {
+    fetch(`https://api.themoviedb.org/3/trending/movie/week?api_key=${process.env.API_KEY}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data)
+            res.json({movies : data.results})
+        })
+})
 
 module.exports = router;
