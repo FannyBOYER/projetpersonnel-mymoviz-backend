@@ -1,10 +1,10 @@
-const express = require("express");
+import express from 'express';
 const router = express.Router();
 
-const { checkBody } = require("../modules/checkBody");
-const bcrypt = require("bcrypt");
-const uid2 = require("uid2");
-const User = require("../models/users");
+import checkBody from "../modules/checkBody.js";
+import bcrypt from "bcrypt";
+import uid2 from "uid2";
+import User from "../models/users.js";
 
 /* signIn */
 router.post("/signin", async (req, res) => {
@@ -73,4 +73,4 @@ router.post("/signup", async (req, res) => {
 
 
 
-module.exports = router;
+export default router;
