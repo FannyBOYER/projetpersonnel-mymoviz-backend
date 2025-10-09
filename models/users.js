@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const userSchema = mongoose.Schema({
     email: { type: String, required: true, unique: true },
@@ -18,6 +18,6 @@ const userSchema = mongoose.Schema({
 
 const User = mongoose.model('user', userSchema);
 
-module.exports = User;
+export default User;
 
 
